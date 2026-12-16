@@ -1,0 +1,9 @@
+build/
+paketler/
+__pycache__/
+*.wav
+*.m4a
+*.mp4
+*.zip
+fonts/
+qa/
