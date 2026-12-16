@@ -47,6 +47,19 @@ const P={
   sky:['#9FC9EC','#FFD3B8','#FFE9D6'],dusk:['#40347A','#CF5F86','#F5A66E'],night:['#1C1B4C','#2C2B6A','#46468A'],
   bldg:['#E8784E','#F6D27A','#4E9A8E','#B7A6D9','#97B86A','#C55A6E'],far:'#D9B6C9',tree:['#EC8A3E','#D8644C','#F6C55A'],
   acc:['#E8784E','#F6D27A','#4E9A8E','#B7A6D9','#C55A6E','#97B86A','#5A86C4','#FBEFE0'],tint:'#FFB08A',car:'#E8784E',must:'#F6D27A',coral:'#E8784E',teal:'#4E9A8E'},
+ // --- SICAK KOYU paletler (kullanici karari 16.12: samimi, sicak koyu renkler + isik/golge) ---
+ // kor: bordo, pas, koyu hardal, is mavisi-yesil vurgu
+ kor:{wall:'#6E2E26',wall2:'#7C3A2E',floor:'#4A2A1C',floor2:'#3A2015',rug:'#B8662C',rugTrim:'#E2A84C',sofa:'#2F4E4A',cushion:['#D08A3A','#9A3C34','#E0C08A'],
+  curtain:'#4E1C20',wood:'#7A4528',woodDark:'#4A2817',plant:'#6E8A42',pot:'#A4502C',lamp:'#E2A84C',frame:'#3A2215',
+  sky:['#B85E3A','#DE9252','#F0BE76'],dusk:['#2A1C36','#7A3446','#C86A36'],night:['#150F22','#231A38','#3A2848'],
+  bldg:['#8E3A2C','#B8662C','#3A5A54','#7A3446','#6E6A36','#A0522D'],far:'#5E2E2A',tree:['#B8662C','#8E3A2C','#CC8A36'],
+  acc:['#C0582E','#E2A84C','#3A6A64','#9A3C34','#7A4E8A','#7E9A4A','#3E5E8E','#E8D2A8'],tint:'#FF9448',car:'#7A2A22',must:'#E2A84C',coral:'#C9603A',teal:'#2F5E5A'},
+ // kahve: cikolata, bakir, koyu zeytin, krem
+ kahve:{wall:'#5A3626',wall2:'#664030',floor:'#3E2518',floor2:'#301B11',rug:'#A8542C',rugTrim:'#D9A45A',sofa:'#5E6A30',cushion:['#D9A45A','#A8542C','#E6D2AE'],
+  curtain:'#7A3A22',wood:'#8A5232',woodDark:'#4E2C1A',plant:'#7A8E44',pot:'#B0602E',lamp:'#E6B060',frame:'#2E1A10',
+  sky:['#A8603E','#D49058','#ECC07E'],dusk:['#2C1E30','#6E3A40','#BE7038'],night:['#140E1C','#22182E','#382A40'],
+  bldg:['#8A4A2E','#B0702E','#4E5E3A','#6E3A40','#A8542C','#7A5A3A'],far:'#4E3024',tree:['#B0702E','#8A4A2E','#C8903E'],
+  acc:['#B0602E','#D9A45A','#5E6A30','#8E3A30','#6E4E7A','#8A9A4E','#4A5E7A','#E6D2AE'],tint:'#FF9A50',car:'#6E3020',must:'#D9A45A',coral:'#C0603A',teal:'#3E5A52'},
 };
 for(const k in P)P[k]=Object.assign({},ORTAK,P[k]);
 // al: ad ya da nesne (+ uzerine yazilacaklar)

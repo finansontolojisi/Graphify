@@ -12,7 +12,7 @@ Teslim: zip'i device_commit_files ile C:\\Users\\Harika\\Desktop\\cloud\\ icine 
 import argparse, json, os, shutil, subprocess, sys, zipfile
 H=os.path.dirname(os.path.abspath(__file__)); STIL=os.path.join(H,'..','stil_canli')
 CEKIRDEK_STIL=['lib.js','sE.js','mascot.js','fonts.css']
-CEKIRDEK_ALT=['page.html','katalog.html','palettes.js','props.js','scene_runtime.js','dump_timeline.js']
+CEKIRDEK_ALT=['page.html','katalog.html','palettes.js','props.js','scene_runtime.js','dump_timeline.js','uc.js']
 FONT_ADAY=[os.environ.get('FO_FONTS',''),os.path.join(STIL,'fonts'),'/home/claude/fonts','/mnt/user-data/uploads/fonts']
 
 def grain(yol):
@@ -37,6 +37,7 @@ def klasor_kur(a):
     for f in CEKIRDEK_ALT: shutil.copy(os.path.join(H,f),k)
     shutil.copy(os.path.join(H,'render_tam.js'),os.path.join(k,'render.js'))
     shutil.copy(a.sahne,os.path.join(k,'sahne.js'))
+    if 'uc:' in open(a.sahne).read(): shutil.copytree(os.path.join(H,'lib'),os.path.join(k,'lib'))  # 3D ekler (Three.js)
     if a.cues: shutil.copy(a.cues,os.path.join(k,'cues.js'))
     else: open(os.path.join(k,'cues.js'),'w').write('// altyazi yok\n')
     json.dump({"name":"fo-render","version":"1.0.0","dependencies":{"playwright-core":"^1.49.0"}},open(os.path.join(k,'package.json'),'w'))

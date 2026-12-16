@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
 <link rel="stylesheet" href="fonts.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 <style>
 html,body{margin:0;background:#000}
 #w{position:relative;width:1920px;height:1080px;overflow:hidden;background:#111}
@@ -49,12 +50,22 @@ svg{display:block}
  <radialGradient id="mBull" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#B98160"/><stop offset=".6" stop-color="#9C6644"/><stop offset="1" stop-color="#7E4F33"/></radialGradient>
  <radialGradient id="mBear" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#9A6A4C"/><stop offset=".6" stop-color="#7A4E35"/><stop offset="1" stop-color="#5E3A27"/></radialGradient>
 <pattern id="eStub" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#3A2A22" opacity=".16"/><circle cx="2" cy="2" r=".8" fill="#2A1C15" opacity=".25"/><circle cx="5" cy="4.5" r=".7" fill="#2A1C15" opacity=".2"/></pattern>
+<filter id="hacim" x="-8%" y="-8%" width="116%" height="124%">
+ <feGaussianBlur in="SourceAlpha" stdDeviation="10" result="b"/>
+ <feOffset in="b" dx="12" dy="14" result="o1"/><feComposite in="SourceAlpha" in2="o1" operator="out" result="hl"/>
+ <feFlood flood-color="#FFE0A8" flood-opacity=".42"/><feComposite in2="hl" operator="in" result="hlc"/>
+ <feOffset in="b" dx="-12" dy="-14" result="o2"/><feComposite in="SourceAlpha" in2="o2" operator="out" result="sd"/>
+ <feFlood flood-color="#2A0C04" flood-opacity=".5"/><feComposite in2="sd" operator="in" result="sdc"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="b2"/><feOffset in="b2" dx="10" dy="16" result="o3"/>
+ <feColorMatrix in="o3" type="matrix" values="0 0 0 0 .12 0 0 0 0 .05 0 0 0 0 .02 0 0 0 .5 0" result="ds"/>
+ <feMerge><feMergeNode in="ds"/><feMergeNode in="SourceGraphic"/><feMergeNode in="sdc"/><feMergeNode in="hlc"/></feMerge></filter>
 </defs></svg>
 <div id="w"></div>
 <script src="lib.js"></script><script src="sE.js"></script><script src="mascot.js"></script><script src="palettes.js"></script><script src="props.js"></script><script src="scene_runtime.js"></script><script src="cues.js"></script><script src="sahne.js"></script>
 <script>
 window.STYLE=(new URLSearchParams(location.search).get('s'))||window.STYLE||'V';
 document.fonts.load("900 40px Fraunces");document.fonts.load("700 40px Caveat");document.fonts.load("400 40px 'Instrument Serif'");document.fonts.load("italic 400 40px 'Instrument Serif'");document.fonts.load("italic 400 40px Fraunces");document.fonts.load("500 40px 'JetBrains Mono'");document.fonts.load("500 40px 'Space Grotesk'");document.fonts.load("700 40px 'Space Grotesk'");document.fonts.load("600 40px 'Bricolage Grotesque'");document.fonts.load("800 40px 'Bricolage Grotesque'");
-document.fonts.ready.then(()=>{render(0);window.READY3=true});
+window.UC_P=new Promise(r=>window.__ucr=r);{const V=window.VIDEOLAR&&(window.VIDEOLAR[window.STYLE]||Object.values(window.VIDEOLAR)[0]);if(!(V&&V.uc&&V.uc.length))window.__ucr();else{const m=document.createElement('script');m.type='module';m.src='uc.js';m.onerror=()=>window.__ucr();document.body.appendChild(m)}}
+Promise.all([document.fonts.ready,window.UC_P]).then(()=>{render(0);window.READY3=true});
 </script>
 </body></html>

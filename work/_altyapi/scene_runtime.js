@@ -72,21 +72,33 @@ const EKRAN_VARSAYILAN={kart:1,sayac:1,bildirim:1,baslik:1,cubuk:1};
 function kisiCiz(t,k,V){const base=Object.assign({},k.k?V.kisiler[k.k]:{},k.o||{});const o={};for(const a in base)o[a]=deger(base[a],t);
  let x=deger(k.x,t),y=deger(k.y,t);if(k.yuru){const [a,b,x0,x1]=k.yuru;x=mix(x0,x1,eo(lin(t,a,b)));if(t>=a&&t<b)o.walk=1}
  const sc=deger(k.s,t)||1;const inner=P.kemal(t,o);
- return `<g transform="translate(${x} ${y}) scale(${sc*(k.flip?-1:1)} ${sc})${k.ayakta?' translate(0 -160)':''}" data-qa="kisi">${inner}</g>`}
+ return `<g transform="translate(${x} ${y}) scale(${sc*(k.flip?-1:1)} ${sc})${k.ayakta?' translate(0 -160)':''}" data-qa="kisi"${window.__HACIM?' filter="url(#hacim)"':''}>${inner}</g>`}
+// ---------- isik (sahne: isik:{ortam:0..1, renk, lambalar:[{x,y,r,renk,guc}], isin:[[x1,y1,x2,y2,w,renk,op]]}) ----------
+// ortam: lamba disinda kalan alanin kararmasi (sicak koyu); lambalar: isik havuzu (karanligi deler + sicak parlama); isin: pencere/spot huzmesi
+let ISIK_N=0;
+function isikKatmani(t,L0,S){const D=v=>Array.isArray(v)?v:deger(v,t);const L={};for(const a in L0)L[a]=D(L0[a]);const id='ik'+(ISIK_N++%9999);const lam=(L.lambalar||[]).map(l=>{const o={};for(const a in l)o[a]=D(l[a]);return o});
+ let s=`<defs>`;lam.forEach((l,i)=>{s+=`<radialGradient id="${id}m${i}"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><radialGradient id="${id}g${i}"><stop offset="0" stop-color="${l.renk||'#FFC870'}" stop-opacity="${l.guc==null?.55:l.guc}"/><stop offset=".5" stop-color="${l.renk||'#FFC870'}" stop-opacity="${(l.guc==null?.55:l.guc)*.35}"/><stop offset="1" stop-color="${l.renk||'#FFC870'}" stop-opacity="0"/></radialGradient>`});
+ s+=`<mask id="${id}" maskUnits="userSpaceOnUse" x="-400" y="-400" width="2720" height="1880"><rect x="-400" y="-400" width="2720" height="1880" fill="#fff"/>${lam.map((l,i)=>`<circle cx="${l.x}" cy="${l.y}" r="${l.r||400}" fill="url(#${id}m${i})"/>`).join('')}</mask></defs>`;
+ if(L.ortam)s+=`<rect x="-400" y="-400" width="2720" height="1880" fill="${L.renk||'#2A1008'}" opacity="${L.ortam}" mask="url(#${id})" style="mix-blend-mode:multiply" pointer-events="none"/>`;
+ for(const [x1,y1,x2,y2,w,c,op] of L.isin||[]){const a=Math.atan2(y2-y1,x2-x1)+Math.PI/2,dx=Math.cos(a),dy=Math.sin(a);s+=`<path d="M${x1-dx*w*.3} ${y1-dy*w*.3} L${x1+dx*w*.3} ${y1+dy*w*.3} L${x2+dx*w} ${y2+dy*w} L${x2-dx*w} ${y2-dy*w}Z" fill="${c||'#FFD58A'}" opacity="${op||.16}" filter="url(#soft)" style="mix-blend-mode:screen" pointer-events="none"/>`}
+ lam.forEach((l,i)=>{s+=`<circle cx="${l.x}" cy="${l.y}" r="${(l.r||400)*.85}" fill="url(#${id}g${i})" style="mix-blend-mode:screen" pointer-events="none"/>`});
+ return `<g data-qa-ignore="1">${s}</g>`}
 // ---------- dunya cizimi (mekan + kisiler + on + dunya olaylari) ----------
 function popHaritasi(S){const m={};for(const e of S.olay||[])if(e[1]=='pop')m[e[2]]=e[0];return m}
-function esyaListesi(list,t,pal,pm){let s='';for(const it of list||[]){if(typeof it=='function'){s+=it(t);continue}const [ad,o0]=it;const o=Object.assign({},o0);if(o.id&&pm[o.id]!=null&&o.gir==null)o.gir=pm[o.id];s+=PR.ciz(ad,t,o,pal)}return s}
+function esyaListesi(list,t,pal,pm){let s='';for(const it of list||[]){if(typeof it=='function'){s+=it(t);continue}const [ad,o0]=it;const o=Object.assign({},o0);if(o.id&&pm[o.id]!=null&&o.gir==null)o.gir=pm[o.id];const g=PR.ciz(ad,t,o,pal);s+=(window.__HACIM&&!HACIMSIZ[ad]&&o.hacim!==false)?`<g filter="url(#hacim)">${g}</g>`:g}return s}
+const HACIMSIZ={duvar:1,zemin:1,gokyuzu:1,siluet:1,deniz:1,kaldirim:1,tepe:1,isik_zinciri:1,hali:1,yaprak:1,kar:1,bulut:1,kus:1,marti:1,guvercin:1,insan:1,camasir:1};
 function olaylar(t,S,p,ekran){let s='';for(const e of S.olay||[]){const [t0,tur,h,m,o0]=e;if(tur=='pop')continue;const o=o0||{};const ek=o.ekran!=null?o.ekran:!!EKRAN_VARSAYILAN[tur];if(ek!=ekran)continue;
   const f=OL[tur];if(!f){console.warn('olay yok: '+tur);continue}const g=f(t,t0,h,m,o,p);if(g)s+=`<g data-qa="olay:${tur}">${g}</g>`}return s}
 function dunya(t,S,V,p){const pm=popHaritasi(S);let w=esyaListesi(S.mekan,t,V.palet,pm);
  for(const k of S.kisiler||[])w+=kisiCiz(t,k,V);
  w+=esyaListesi(S.on,t,V.palet,pm);
+ if(S.isik)w+=isikKatmani(t,S.isik,S);
  const so=deger(S.soguk,t)||0;
  if(so>0)w+=`<rect width="1920" height="1080" fill="#5E7FC0" opacity="${.22*so}" style="mix-blend-mode:multiply" pointer-events="none"/>`;else if(S.ton!==false)w+=`<rect width="1920" height="1080" fill="${S.ton||p.tint}" opacity=".08" pointer-events="none"/>`;
  w+=olaylar(t,S,p,false);if(S.ozel)w+=S.ozel(t,{p,V,S});return w}
 function maskotlar(t,S){let s='';for(const m of S.maskot||[]){const g=M.mascot(t,m);if(g)s+=`<g data-qa="maskot">${g}</g>`}return s}
 // ---------- sahne fonksiyonu ----------
-function sahneFn(S,V,i){return function(lt,t){const p=PAL.al(S.palet||V.palet);let s='';
+function sahneFn(S,V,i){return function(lt,t){const p=PAL.al(S.palet||V.palet);let s='';window.__HACIM=S.hacim!=null?S.hacim:!!V.hacim;
  if(S.bol){if(S.zemin!==false)s+=`<rect width="1920" height="1080" fill="${S.zemin||'#F1E3CC'}"/><rect width="1920" height="1080" fill="url(#eFib)"/>`;
   S.bol.parcalar.forEach((q,j)=>{const k=eio(lin(t,q.t0,q.t0+.6));if(k<=0)return;const id='bol'+i+'_'+j;
    s+=`<clipPath id="${id}"><rect x="${q.x0}" y="0" width="${q.w}" height="1080"/></clipPath><g clip-path="url(#${id})" opacity="${k}"><g transform="translate(0 ${(1-k)*40})"><g transform="${typeof q.tr=='function'?q.tr(t):(q.tr||'')}">${dunya(t,q.sahne,V,p)}</g></g>`;
