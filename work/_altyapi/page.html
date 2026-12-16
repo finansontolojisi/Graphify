@@ -61,11 +61,11 @@ svg{display:block}
  <feMerge><feMergeNode in="ds"/><feMergeNode in="SourceGraphic"/><feMergeNode in="sdc"/><feMergeNode in="hlc"/></feMerge></filter>
 </defs></svg>
 <div id="w"></div>
-<script src="lib.js"></script><script src="sE.js"></script><script src="mascot.js"></script><script src="palettes.js"></script><script src="props.js"></script><script src="scene_runtime.js"></script><script src="cues.js"></script><script src="sahne.js"></script>
+<script src="lib.js"></script><script src="sE.js"></script><script src="mascot.js"></script><script src="maskot_gorsel.js"></script><script src="palettes.js"></script><script src="props.js"></script><script src="scene_runtime.js"></script><script src="cues.js"></script><script src="sahne.js"></script>
 <script>
 window.STYLE=(new URLSearchParams(location.search).get('s'))||window.STYLE||'V';
 document.fonts.load("900 40px Fraunces");document.fonts.load("700 40px Caveat");document.fonts.load("400 40px 'Instrument Serif'");document.fonts.load("italic 400 40px 'Instrument Serif'");document.fonts.load("italic 400 40px Fraunces");document.fonts.load("500 40px 'JetBrains Mono'");document.fonts.load("500 40px 'Space Grotesk'");document.fonts.load("700 40px 'Space Grotesk'");document.fonts.load("600 40px 'Bricolage Grotesque'");document.fonts.load("800 40px 'Bricolage Grotesque'");
 window.UC_P=new Promise(r=>window.__ucr=r);{const V=window.VIDEOLAR&&(window.VIDEOLAR[window.STYLE]||Object.values(window.VIDEOLAR)[0]);if(!(V&&V.uc&&V.uc.length))window.__ucr();else{const m=document.createElement('script');m.type='module';m.src='uc.js';m.onerror=()=>window.__ucr();document.body.appendChild(m)}}
-Promise.all([document.fonts.ready,window.UC_P]).then(()=>{render(0);window.READY3=true});
+Promise.all([document.fonts.ready,window.UC_P,window.MASKOT_HAZIR]).then(()=>{render(0);window.READY3=true});
 </script>
 </body></html>

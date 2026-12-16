@@ -11,7 +11,7 @@ const ONLY=(process.env.ONLY?process.env.ONLY.split(',').filter(Boolean).map(Num
 const OUT=path.join(__dirname,'out');fs.mkdirSync(OUT,{recursive:true});
 const CIKTI=path.join(__dirname,'..','..',CFG.name+'_cikti');
 const OUTRO=process.env.OUTRO||path.join(__dirname,'..','..','outro','outro_baloncuk_sessiz_tam.mp4');
-const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.png':'image/png'};
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp','.json':'application/json'};
 const srv=http.createServer((q,r)=>{const f=path.join(__dirname,decodeURIComponent(q.url.split('?')[0]).replace(/^\//,'')||'page.html');fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream'});r.end(d)})});
 const jobs=[],parts=[];
 for(let i=0;i<NP;i++){if(ONLY.length&&!ONLY.includes(i+1))continue;const f0=Math.round(B[i]*FPS),f1=i==NP-1?Math.ceil(B[NP]*FPS):Math.round(B[i+1]*FPS);const ch=[];

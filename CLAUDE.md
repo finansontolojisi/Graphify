@@ -1,6 +1,6 @@
 # Finans Ontolojisi video deposu
 
-**EN GÜNCEL (16.12.2026): Görsel stil artık ÇİZGİ FİLM (maskot tarzı).** Motor ve örnek: `work/stil_cizgifilm/` (README). Maskot pozları `work/_shared/maskot/`. Aşağıdaki 2D "canlı mekan" kuralları yalnızca renk/ışık/çeşitlilik ilkeleri olarak geçerli.
+**16.12.2026:** Çizgi film (maskot animasyonu) denemesi İPTAL; videolar eskisi gibi (2D canlı mekan, her videoda yeni karakter/ortam, referans: `Desktop\cloud\arşiv referans\`). Boğa/ayı yalnızca köşede küçük ve seyrek, görselleri `work/_shared/maskot/*.webp` referans pozlarından (`_altyapi/maskot_gorsel.js`, sahne verisinde `maskot:[{who, poz|pozlar|ex, t0,t1, x, s, from}]`). `work/stil_cizgifilm/` yalnızca arşiv.
 
 Yeni bir video ya da test yapmadan önce **`work/_altyapi/README.md` başındaki "GÜNCEL STİL KURALLARI" bölümünü oku ve uygula.** Bu kurallar kullanıcının son kararlarıdır ve skill dosyalarındaki eski stil tariflerinin önüne geçer:
 - her videoda farklı palet, eşya, mekân ve karakter; ama hep sıcak ve renkli (soluk renk yok),

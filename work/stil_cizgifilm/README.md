@@ -1,3 +1,5 @@
+> İPTAL (16.12.2026): kullanıcı bu tarzı istemedi; arşiv olarak duruyor.
+
 # Çizgi film stili (maskot tarzı) — 16.12.2026
 
 Kullanıcı kararı: videolar boğa/ayı maskotlarının 3B peluş çizgi film tarzına uygun yapılır.
