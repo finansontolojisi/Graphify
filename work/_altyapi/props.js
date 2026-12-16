@@ -218,6 +218,21 @@ L.kus=(t,o,p)=>{let s='';for(let i=0;i<(o.n||3);i++){const x=((t*(o.hiz||25)+i*3
 L.yaprak=(t,o,p)=>{let s='';for(let i=0;i<(o.n||14);i++){const x=(i*163+t*40)%1920,y=((t*60+i*90)%1100)-20;s+=`<ellipse cx="${x+30*sn(t,1,i)}" cy="${y}" rx="10" ry="6" fill="${R(p.tree,0,i)}" transform="rotate(${t*80+i*30} ${x} ${y})"/>`}return s};
 L.kar=(t,o,p)=>{let s='';for(let i=0;i<(o.n||60);i++){const x=(i*137+20*sn(t,.7,i))%1920,y=((t*(50+i%3*20)+i*71)%1120)-20;s+=`<circle cx="${x}" cy="${y}" r="${2+i%3}" fill="#fff" opacity=".85"/>`}return s};
 
+
+// durak (otobus duragi): alt-orta; renk, tabela metni
+L.durak=(t,o,p)=>{const c=o.renk||p.teal,w=o.w||520;return `<rect x="${-w/2}" y="-330" width="${w}" height="24" rx="6" fill="${c}" ${cut}/><rect x="${-w/2+10}" y="-306" width="8" height="306" fill="${p.metal}"/><rect x="${w/2-18}" y="-306" width="8" height="306" fill="${p.metal}"/>
+ <rect x="${-w/2+18}" y="-300" width="${w-36}" height="200" fill="${p.glass}" opacity=".35"/><rect x="${w/2-150}" y="-290" width="120" height="170" rx="6" fill="${p.paper}"/><rect x="${w/2-140}" y="-280" width="100" height="70" fill="${p.coral}"/><text x="${w/2-90}" y="-180" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="18" fill="${p.navy}" data-qa-ignore="1">${o.ilan||'KAMPANYA'}</text>
+ <rect x="${-w/2+30}" y="-110" width="${w*.5}" height="16" rx="6" fill="${p.wood}"/><rect x="${-w/2+40}" y="-94" width="8" height="94" fill="${p.metal}"/><rect x="${-w/2+w*.5+10}" y="-94" width="8" height="94" fill="${p.metal}"/>
+ <g transform="translate(${-w/2-60} 0)"><rect x="-5" y="-380" width="10" height="380" fill="${p.metal}"/><circle cx="0" cy="-390" r="34" fill="${p.must}" ${cut}/><text x="0" y="-380" text-anchor="middle" font-family="Fraunces" font-weight="900" font-size="30" fill="${p.navy}">${o.hat||'34'}</text></g>`};
+// deniz: ust-sol (ufuk cizgisi y), w, h; gun batimi yansimasi, dalga, gemi
+L.deniz=(t,o,p)=>{const w=o.w||1920,h=o.h||300,m=o.mod||'gunduz',c=m=='gece'?'#24306A':m=='gunbatimi'?'#6E5C9C':'#4FA3C4';let s=`<rect width="${w}" height="${h}" fill="${c}"/>`;
+ if(m=='gunbatimi')s+=`<rect x="${(o.gunesX||1250)-90}" y="0" width="180" height="${h}" fill="#FFD9A0" opacity=".35"/>`;
+ for(let i=0;i<14;i++){const x=((t*18+i*157)%(w+80))-40,y=20+(i*37)%(h-30);s+=`<path d="M${x} ${y} q16 -8 32 0" stroke="#fff" stroke-width="3" fill="none" opacity=".45"/>`}
+ if(o.gemi!==false){const gx=((t*10+(o.faz||300))%(w+400))-200;s+=`<g transform="translate(${gx} 10)"><path d="M-70 0 h140 l-20 26 h-100Z" fill="${p.paper}"/><rect x="-30" y="-26" width="60" height="26" fill="${p.red}"/><rect x="-8" y="-46" width="14" height="22" fill="${p.navy}"/></g>`}
+ return s};
+// otobus: alt-orta; renk
+L.otobus=(t,o,p)=>{const c=o.renk||p.coral;return `<g transform="translate(0 -40)" ${cut}><rect x="-330" y="-230" width="660" height="210" rx="34" fill="${c}"/>${[0,1,2,3,4].map(i=>`<rect x="${-300+i*120}" y="-205" width="100" height="80" rx="10" fill="${p.glass}"/>`).join('')}<rect x="-330" y="-80" width="660" height="18" fill="${sh(c,-.2)}"/><rect x="250" y="-200" width="60" height="22" rx="6" fill="#222"/><text x="280" y="-183" text-anchor="middle" font-family="JetBrains Mono" font-size="16" fill="#FFB27A" data-qa-ignore="1">${o.hat||'34'}</text><circle cx="-220" cy="-20" r="38" fill="#222"/><circle cx="-220" cy="-20" r="15" fill="#aaa"/><circle cx="220" cy="-20" r="38" fill="#222"/><circle cx="220" cy="-20" r="15" fill="#aaa"/></g>`};
+
 // ---------------- CIZIM ----------------
 const v=(x,t)=>typeof x=='function'?x(t):x;
 function coz(o,t){const r={};for(const k in o)r[k]=(k=='gir'||k=='cik')?o[k]:v(o[k],t);return r}

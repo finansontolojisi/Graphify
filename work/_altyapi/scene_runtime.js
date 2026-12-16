@@ -89,7 +89,7 @@ function maskotlar(t,S){let s='';for(const m of S.maskot||[]){const g=M.mascot(t
 function sahneFn(S,V,i){return function(lt,t){const p=PAL.al(S.palet||V.palet);let s='';
  if(S.bol){if(S.zemin!==false)s+=`<rect width="1920" height="1080" fill="${S.zemin||'#F1E3CC'}"/><rect width="1920" height="1080" fill="url(#eFib)"/>`;
   S.bol.parcalar.forEach((q,j)=>{const k=eio(lin(t,q.t0,q.t0+.6));if(k<=0)return;const id='bol'+i+'_'+j;
-   s+=`<clipPath id="${id}"><rect x="${q.x0}" y="0" width="${q.w}" height="1080"/></clipPath><g clip-path="url(#${id})" opacity="${k}"><g transform="translate(0 ${(1-k)*40})"><g transform="${q.tr||''}">${dunya(t,q.sahne,V,p)}</g></g>`;
+   s+=`<clipPath id="${id}"><rect x="${q.x0}" y="0" width="${q.w}" height="1080"/></clipPath><g clip-path="url(#${id})" opacity="${k}"><g transform="translate(0 ${(1-k)*40})"><g transform="${typeof q.tr=='function'?q.tr(t):(q.tr||'')}">${dunya(t,q.sahne,V,p)}</g></g>`;
    if(q.baslik)s+=`<g transform="translate(${q.x0+q.w/2} 130) rotate(-2)" data-qa="olay:baslikkart"><g ${cut}><rect x="-280" y="-46" width="560" height="84" rx="10" fill="${p.paper}"/></g><text y="14" text-anchor="middle" font-family="Fraunces" font-style="italic" font-weight="700" font-size="44" fill="${p.navy}">${q.baslik}</text></g>`;
    s+='</g>';if(j>0)s+=`<rect x="${q.x0-6}" y="0" width="12" height="1080" fill="${p.paper}" opacity="${k}"/>`});
   s+=olaylar(t,S,p,false);if(S.ekran)s+=S.ekran(t,{p,V,S});s+=olaylar(t,S,p,true)+maskotlar(t,S);return sv(s)}
