@@ -1,5 +1,15 @@
 # Betik altyapısı (token tasarrufu, kalite aynı)
 
+## ⚠️ GÜNCEL STİL KURALLARI (kullanıcı kararı 16.12.2026 — her yeni videoda uygula, önce bunu oku)
+- **Her yeni video bir öncekinden farklı renk tonu (palet), farklı eşyalar, farklı mekânlar ve farklı karakter tasarımı** kullanır. Kullanılanlar: video2 canlı=kayisi, video2 v4=zeytin, video2 v5=kor, video1 v3=lavanta, video1 v4=kahve, abonelik testi=tarcin. Tekrar etme; yeni palet ekle ya da `PAL.yeni` ile türet.
+- Ortam, eşyalar ve videonun genel rengi **sıcak ve renkli** olur, izleyiciye samimi gelir. **Soluk/gri/donuk renk yok.** Sahneler arasında duvar/zemin rengi de çeşitlenir (her şey aynı kahverengiye kaymasın).
+- **Işıklandırma ve gölgelendirme her sahnede**, sadece akşam/gece değil: sabah/gündüz sahnesinde güneş ışığı ve pencere huzmesi; düz bir görüntüde tek bir kutu bile olsa yere yumuşak gölgesi düşer. Kod: `VIDEO({hacim:true})` + sahne başına `isik:{ortam, renk, lambalar:[{x,y,r,renk,guc}], isin:[[x1,y1,x2,y2,w,renk,op]]}`.
+- **Işıklar baskın olmaz:** gece ortam ~0.25–0.42, lamba guc ~0.12–0.26; gündüz ortam ~0.06, güneş guc ~0.2. (video2 v5'teki 0.5–0.6 fazla bulundu.)
+- **Arada bir 3D** (30 sn'de 2–3 kısa an): `VIDEO({uc:[{t:[t0,t1], tur, x, y, s}]})`, türler `tek_para, para_kulesi, kulce, kart, kumbara` (uc.js; gerekirse yeni tür ekle). 3D nesne yüzü ve kartları kapatmaz; aynı nesnenin 2D'si aynı anda çizilmez.
+- **Referans:** `C:\Users\Harika\Desktop\cloud\arşiv referans\` içindeki videolar ("ana referans.mp4" = onaylı v5, "ana referans 1.mp4" = canlı mekân H). Her yeni videoda birkaç kare al, mantığını koru, birebir kopyalama.
+- Video 1'in saf anlatım kaydı PC'de yok (yalnızca efektli mix.m4a'lar); tam video 1 için kullanıcıdan MP3 iste.
+- Kendi seslendirmemiz gerekirse (test): Piper TTS `tr_TR-dfki-medium` (HuggingFace'ten indirilebilir), cümle cümle sentezle → cues zamanları kesin çıkar. Gerçek videolarda ses kullanıcının kaydıdır.
+
 Tekrar eden mekanik işler betiklerde; yaratıcı iş (mekân/karakter tasarımı, kamera, ne zaman ne gösterileceği) Claude'da.
 Çizim motoru ve onaylı stil `../stil_canli/` içinde durur (lib.js, sE.js, mascot.js, sfx.py, fonts.css) — buradaki dosyalar onları **değiştirmeden** kullanır.
 
