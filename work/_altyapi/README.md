@@ -19,12 +19,19 @@ Tekrar eden mekanik işler betiklerde; yaratıcı iş (mekân/karakter tasarım�
 | `shorts_from_config.py` | Transkript + sahneden 10 Shorts adayı → `kisalar_*` config taslağı (`{n,ss,to,slug,hook,sub}`). |
 | `ornekler/` | `video2_canli.js` (Tarz H'nin veriyle yeniden kurulumu, elle yapılanla piksel farkı %1–4), `video1_yeni.js` (aynı parçalarla yeni palet/dizilim), test SRT/TSV ve düzeltme tablosu. |
 
-## Eşyalar (`props.js`)
-Arka plan: `duvar` (cizgi/nokta/cizgi_nokta/karo/tugla/dalga/duz), `zemin` (parke/tahta/karo/beton/cim/kum), `gokyuzu` (gunduz/gunbatimi/gece), `siluet`, `kaldirim`, `tepe`, `isik_zinciri`.
-Mobilya: `kanepe` (eski), `masa` (sehpa/yemek/yuvarlak/calisma), `sandalye` (ahsap/bistro/ofis/koltuk), `pencere` (gunduz/gece/kar/gunbatimi × sehir/gokdelen/deniz/agac, perde), `bitki` (buyuk/kucuk/cicekli/asili/kaktus), `raf` (kitaplik/duvar), `lamba` (ayakli/sarkit/masa), `saat`, `tablo` (dag/aile/soyut/deniz), `takvim` (cizik), `kombi` (sic), `radyator`, `hali`, `tezgah`, `buzdolabi`, `menu`.
-Küçük: `fincan` (cay/kahve/kupa, buğu), `telefon` (normal/catlak, yatay/dik), `laptop` (grafik cik/dus), `dergi`, `kumanda`, `terlik`, `para`, `altin`, `kasa_kapagi`.
-Dış: `araba` (eski/yeni), `dukkan` (meyve/firin/kahve/kitap), `apartman` (isik, cicek, perde), `camasir`, `agac` (sonbahar/yaz/kis), `bank`, `fener`, `seyyar`, `tabela`, `kedi`, `guvercin`, `insan` (telefon/canta/balon/sulama/tepsi/top), `bulut`, `kus`, `yaprak`, `kar`.
-Konum: aksi yazmadıkça (x,y) eşyanın yere bastığı alt-orta nokta. Üst-sol: pencere, tablo, takvim, kombi, radyator, dukkan, duvar, zemin, menu. Merkez: saat, hali, telefon. `tezgah` alt-sol.
+## Eşyalar (`props.js`) — 81 eşya, 119 biçim
+Görsel katalog: `katalog.html` (build klasöründe açılır, `?p=<palet>` ile palet değişir).
+- Arka plan: `duvar` (cizgi/nokta/cizgi_nokta/karo/tugla/dalga/duz), `zemin` (parke/tahta/karo/beton/cim/kum), `gokyuzu` (gunduz/gunbatimi/gece), `siluet`, `kaldirim`, `tepe`, `isik_zinciri`, `deniz`.
+- Ev: `kanepe` (klasik/modern/kose, eski), `yatak`, `gardirop`, `tv`, `masa` (sehpa/yemek/yuvarlak/calisma), `sandalye` (ahsap/bistro/ofis/koltuk/tabure), `pencere` (gunduz/gece/kar/gunbatimi × sehir/gokdelen/deniz/agac), `bitki` (buyuk/kucuk/cicekli/asili/kaktus), `raf` (kitaplik/duvar), `kitap_yigini`, `lamba` (ayakli/sarkit/masa/abajur), `saat`, `tablo` (dag/aile/soyut/deniz), `ayna`, `takvim`, `kombi`, `radyator`, `hali`, `tezgah`, `buzdolabi`, `ocak`, `camasir_makinesi`, `caydanlik`, `menu`, `fincan` (cay/kahve/kupa), `dergi`, `kumanda`, `terlik`.
+- Teknoloji/ofis: `telefon` (yatay/dik, catlak), `laptop`, `monitor`, `ofis_bolmesi`, `kahve_makinesi`, `su_sebili`.
+- Para/finans: `kredi_karti`, `cuzdan`, `kumbara`, `hesap_makinesi`, `fatura`, `para`, `altin`, `kasa_kapagi`, `borsa_ekrani` (cik/dus), `atm`, `banka`, `kuyumcu`, `doviz_tabelasi`, `ev_maketi`, `anahtar`.
+- Alışveriş: `market_rafi`, `kasa`, `alisveris_sepeti`, `poset`, `indirim_tabelasi`, `dukkan` (meyve/firin/kahve/kitap).
+- Şehir: `apartman`, `camasir`, `durak`, `reklam_panosu`, `trafik_lambasi`, `fener`, `cop_kutusu`, `bank`, `cesme`, `cit`, `cicek_tarhi`, `seyyar`, `tabela`.
+- Taşıt: `araba` (eski/yeni), `taksi`, `otobus`, `motosiklet` (kurye), `bisiklet`, `bebek_arabasi`.
+- Doğa/sahil: `agac` (sonbahar/yaz/kis/palmiye/cam/zeytin), `iskele`, `tekne`, `marti`, `kus`, `bulut`, `yaprak`, `kar`.
+- Canlı: `kedi`, `guvercin`, `insan` (telefon/canta/balon/sulama/tepsi/top).
+Konum: aksi yazmadıkça (x,y) eşyanın yere bastığı alt-orta nokta. Üst-sol: pencere, tablo, takvim, kombi, radyator, dukkan, duvar, zemin, deniz, menu. Merkez: saat, hali, telefon, ayna, kredi_karti, cuzdan, anahtar. `tezgah` alt-sol.
+Çeşitlilik kuralı: her yeni video konusuna özel en az 5-10 yeni eşya ya da biçim ekler; katalog güncellenir.
 
 ## Sahne verisi (kısaca)
 ```js

@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<!-- Esya katalogu: build klasorunde acilir (page.html'in svg tanimlarini kullanir). node/playwright ile ekran goruntusu alinir. -->
+<style>body{margin:0;background:#F1E3CC;font-family:'Space Grotesk'}h1{font:900 44px Fraunces;color:#22304F;margin:24px 30px 6px}p{margin:0 30px 14px;color:#555;font-size:20px}#g{display:flex;flex-wrap:wrap;padding:0 18px 20px}.c{width:236px;margin:6px;background:#FBF6EC;border-radius:14px;box-shadow:0 3px 8px rgba(60,35,15,.15);overflow:hidden}.c svg{display:block}.c div{font:700 17px 'Space Grotesk';color:#22304F;padding:4px 10px 8px}.c small{display:block;font-weight:400;color:#7a6a5a;font-size:14px}</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <filter id="aPaper" x="-10%" y="-10%" width="120%" height="130%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="t"/>
+  <feDisplacementMap in="SourceGraphic" in2="t" scale="9" result="d"/>
+  <feGaussianBlur in="d" stdDeviation="7" result="b"/><feOffset in="b" dx="6" dy="12" result="o"/>
+  <feColorMatrix in="o" type="matrix" values="0 0 0 0 0.2 0 0 0 0 0.13 0 0 0 0 0.06 0 0 0 0.32 0" result="s"/>
+  <feMerge><feMergeNode in="s"/><feMergeNode in="d"/></feMerge></filter>
+ <filter id="aCut" x="-10%" y="-10%" width="120%" height="130%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/><feOffset in="b" dx="4" dy="9" result="o"/>
+  <feColorMatrix in="o" type="matrix" values="0 0 0 0 0.2 0 0 0 0 0.12 0 0 0 0 0.05 0 0 0 0.35 0" result="s"/>
+  <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="aDots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4.5" cy="4.5" r="1.9" fill="#1F2A44" opacity=".22"/></pattern>
+ <pattern id="aDotsW" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="5" cy="5" r="2.1" fill="#fff" opacity=".28"/></pattern>
+ <pattern id="aLines" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="14" height="5" fill="#1F2A44" opacity=".09"/></pattern>
+ <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="glowBig" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="bWallL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9C6E6"/><stop offset="1" stop-color="#A9A5D2"/></linearGradient>
+ <linearGradient id="bWallR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCD8F0"/><stop offset="1" stop-color="#BDB8E0"/></linearGradient>
+ <linearGradient id="bFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7D6CF"/><stop offset="1" stop-color="#CDB5B4"/></linearGradient>
+ <linearGradient id="bNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2E5C"/><stop offset="1" stop-color="#5E5A94"/></linearGradient>
+ <linearGradient id="cG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FD6A2" stop-opacity=".28"/><stop offset="1" stop-color="#6FD6A2" stop-opacity="0"/></linearGradient>
+<pattern id="ePap" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="none"/><path d="M5 10 l14 3 M30 40 l12 -4 M44 14 l8 6 M12 48 l10 2" stroke="#fff" stroke-opacity=".22" stroke-width="1.2"/><circle cx="22" cy="26" r="1" fill="#000" opacity=".06"/><circle cx="50" cy="50" r="1.2" fill="#000" opacity=".05"/></pattern>
+ <pattern id="eFib" width="140" height="140" patternUnits="userSpaceOnUse"><path d="M10 20 q20 4 36 0 M80 60 q14 6 30 2 M30 110 q16 -6 34 0 M100 120 q10 4 22 0" stroke="#8a6a4a" stroke-opacity=".08" stroke-width="1.5" fill="none"/></pattern>
+ <pattern id="eKnit" width="16" height="14" patternUnits="userSpaceOnUse"><path d="M0 0 l8 7 l8 -7 M0 7 l8 7 l8 -7" stroke="#000" stroke-opacity=".08" stroke-width="2" fill="none"/></pattern>
+ <pattern id="eCork" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="6" cy="8" r="2" fill="#7A5233" opacity=".35"/><circle cx="26" cy="18" r="1.6" fill="#E7C89E" opacity=".5"/><circle cx="16" cy="32" r="2.2" fill="#7A5233" opacity=".3"/><circle cx="34" cy="34" r="1.4" fill="#E7C89E" opacity=".4"/></pattern>
+ <filter id="soft6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="mSh" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/><feOffset in="b" dx="4" dy="12" result="o"/><feColorMatrix in="o" type="matrix" values="0 0 0 0 0.2 0 0 0 0 0.12 0 0 0 0 0.05 0 0 0 0.3 0" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <radialGradient id="mBull" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#B98160"/><stop offset=".6" stop-color="#9C6644"/><stop offset="1" stop-color="#7E4F33"/></radialGradient>
+ <radialGradient id="mBear" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#9A6A4C"/><stop offset=".6" stop-color="#7A4E35"/><stop offset="1" stop-color="#5E3A27"/></radialGradient>
+<pattern id="eStub" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#3A2A22" opacity=".16"/><circle cx="2" cy="2" r=".8" fill="#2A1C15" opacity=".25"/><circle cx="5" cy="4.5" r=".7" fill="#2A1C15" opacity=".2"/></pattern>
+</defs></svg>
+<h1>Eşya kütüphanesi</h1><p id="ozet"></p><div id="g"></div>
+<script src="lib.js"></script><script src="sE.js"></script><script src="mascot.js"></script><script src="palettes.js"></script><script src="props.js"></script>
+<script>
+const PAL_AD=new URLSearchParams(location.search).get('p')||'lavanta';
+const L=[['kanepe',{}],['kanepe',{tur:'modern'},'modern'],['kanepe',{tur:'kose'},'köşe'],['yatak',{}],['gardirop',{ayna:1}],['tv',{ekran:'HABERLER'}],['masa',{tur:'sehpa'},'sehpa'],['masa',{tur:'yemek'},'yemek'],['masa',{tur:'yuvarlak'},'yuvarlak'],['masa',{tur:'calisma'},'çalışma'],
+['sandalye',{tur:'ahsap'},'ahşap'],['sandalye',{tur:'bistro'},'bistro'],['sandalye',{tur:'ofis'},'ofis'],['sandalye',{tur:'koltuk'},'koltuk'],['sandalye',{tur:'tabure'},'tabure'],
+['pencere',{manzara:'gunduz'},'gündüz/şehir'],['pencere',{manzara:'kar',icerik:'gokdelen'},'kar/gökdelen'],['pencere',{manzara:'gunbatimi',icerik:'deniz',perde:false},'gün batımı/deniz'],
+['bitki',{tur:'buyuk'},'büyük'],['bitki',{tur:'cicekli'},'çiçekli'],['bitki',{tur:'kucuk',cicek:1},'küçük'],['bitki',{tur:'kaktus',cicek:1},'kaktüs'],['bitki',{tur:'asili'},'asılı'],
+['raf',{},'kitaplık'],['raf',{tur:'duvar',w:360},'duvar rafı'],['kitap_yigini',{}],['lamba',{tur:'ayakli'},'ayaklı'],['lamba',{tur:'sarkit'},'sarkıt'],['lamba',{tur:'masa'},'masa'],['lamba',{tur:'abajur'},'abajur'],
+['saat',{}],['tablo',{konu:'dag'},'dağ'],['tablo',{konu:'aile'},'aile'],['tablo',{konu:'soyut'},'soyut'],['ayna',{}],['takvim',{}],['kombi',{sic:21,boru:false}],['radyator',{}],['hali',{rx:300,ry:70}],
+['tezgah',{w:540,h:300,bulasik:1}],['buzdolabi',{}],['ocak',{yanik:1,tencere:1}],['camasir_makinesi',{}],['caydanlik',{}],['menu',{}],['fincan',{tur:'cay'},'çay'],['fincan',{tur:'kahve'},'kahve'],['fincan',{tur:'kupa'},'kupa'],
+['telefon',{konum:'dik',ekran:'₺12.500'},'dik'],['telefon',{durum:'catlak'},'çatlak'],['laptop',{grafik:'cik'}],['monitor',{grafik:'dus'}],['ofis_bolmesi',{}],['kahve_makinesi',{}],['su_sebili',{}],
+['kredi_karti',{}],['cuzdan',{}],['kumbara',{para:1}],['hesap_makinesi',{}],['fatura',{}],['para',{}],['altin',{}],['kasa_kapagi',{}],['borsa_ekrani',{}],['atm',{}],['banka',{}],['kuyumcu',{}],['doviz_tabelasi',{}],['ev_maketi',{etiket:'KİRALIK'}],['anahtar',{}],
+['market_rafi',{etiket:'%20'}],['kasa',{}],['alisveris_sepeti',{}],['poset',{yazi:'MARKET'}],['indirim_tabelasi',{}],
+['apartman',{w:300,h:560,i:2}],['dukkan',{vitrin:'meyve'},'bakkal'],['dukkan',{tabela:'FIRIN',vitrin:'firin'},'fırın'],['dukkan',{tabela:'KAFE',vitrin:'kahve'},'kafe'],['camasir',{}],['durak',{}],['reklam_panosu',{}],['trafik_lambasi',{}],['fener',{yanik:1}],['cop_kutusu',{}],['bank',{}],['cesme',{}],['cit',{w:360}],['cicek_tarhi',{w:300}],['seyyar',{}],
+['araba',{durum:'eski'},'eski'],['araba',{durum:'yeni'},'yeni'],['taksi',{}],['otobus',{}],['motosiklet',{}],['bisiklet',{}],['bebek_arabasi',{}],
+['agac',{},'sonbahar'],['agac',{mevsim:'yaz',meyve:1},'yaz'],['agac',{mevsim:'kis'},'kış'],['agac',{tur:'palmiye'},'palmiye'],['agac',{tur:'cam',kar:1},'çam'],['agac',{tur:'zeytin'},'zeytin'],
+['deniz',{w:700,h:240,mod:'gunbatimi'}],['iskele',{}],['tekne',{}],['marti',{n:2}],['kedi',{}],['guvercin',{}],['insan',{eylem:'telefon'},'telefon'],['insan',{eylem:'balon'},'balon'],['insan',{eylem:'tepsi'},'tepsi'],['bulut',{}],
+['duvar',{w:600,h:400,desen:'cizgi_nokta'},'çizgi+nokta'],['duvar',{w:600,h:400,desen:'karo'},'karo'],['duvar',{w:600,h:400,desen:'tugla'},'tuğla'],['duvar',{w:600,h:400,desen:'dalga'},'dalga'],['zemin',{w:600,h:200,tur:'parke'},'parke'],['zemin',{w:600,h:200,tur:'karo'},'karo']];
+document.fonts.ready.then(()=>{const g=document.getElementById('g');let h='';
+ L.forEach(([ad,o,alt],i)=>{h+=`<div class="c"><svg width="236" height="200" viewBox="0 0 236 200"><g id="k${i}">${PR.ciz(ad,1.3,Object.assign({p:PAL_AD},o))}</g></svg><div>${ad}${alt?`<small>${alt}</small>`:''}</div></div>`});
+ g.innerHTML=h;
+ L.forEach((_,i)=>{const e=document.getElementById('k'+i);const b=e.getBBox();const s=Math.min(210/b.width,170/b.height,1.6);e.setAttribute('transform',`translate(${118-(b.x+b.width/2)*s} ${100-(b.y+b.height/2)*s}) scale(${s})`)});
+ document.getElementById('ozet').textContent=`${new Set(L.map(x=>x[0])).size} eşya, ${L.length} biçim · palet: ${PAL_AD} · her eşya her paletle ve parametreyle değişir`;
+ window.HAZIR=1});
+</script></body></html>

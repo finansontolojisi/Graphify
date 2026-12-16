@@ -12,7 +12,7 @@ Teslim: zip'i device_commit_files ile C:\\Users\\Harika\\Desktop\\cloud\\ icine 
 import argparse, json, os, shutil, subprocess, sys, zipfile
 H=os.path.dirname(os.path.abspath(__file__)); STIL=os.path.join(H,'..','stil_canli')
 CEKIRDEK_STIL=['lib.js','sE.js','mascot.js','fonts.css']
-CEKIRDEK_ALT=['page.html','palettes.js','props.js','scene_runtime.js','dump_timeline.js']
+CEKIRDEK_ALT=['page.html','katalog.html','palettes.js','props.js','scene_runtime.js','dump_timeline.js']
 FONT_ADAY=[os.environ.get('FO_FONTS',''),os.path.join(STIL,'fonts'),'/home/claude/fonts','/mnt/user-data/uploads/fonts']
 
 def grain(yol):
