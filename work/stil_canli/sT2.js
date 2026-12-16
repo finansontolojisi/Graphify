@@ -1,0 +1,3 @@
+(function(){const P=window.E_PARTS;function f(lt,t){let s='<svg width="1920" height="1080"><rect width="1920" height="1080" fill="#F1E3CC"/>';
+ [['young','Genç: sakal/bıyık yok'],['mid','Orta yaş: hafif sakal'],['old','Yaşlı: sakal']].forEach(([a,l],i)=>{s+=`<g transform="translate(${360+i*600} 820) scale(1.75) translate(0 -160)">${P.kemal(t,{age:a,expr:'smile',arm:i==0?'wave':'down',glasses:i==2})}</g><text x="${360+i*600}" y="1000" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="40" fill="#22304F">${l}</text>`});
+ return s+'</svg>'}STYLES.T2={scenes:[f,f,f,f,f,f],cap:()=>'',overlay:()=>''}})();
