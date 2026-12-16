@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<style>
+@font-face{font-family:Bric;font-weight:800;src:url(fonts/bricolage-grotesque-latin-800-normal.woff2)}
+@font-face{font-family:Bric;font-weight:800;src:url(fonts/bricolage-grotesque-latin-ext-800-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF}
+@font-face{font-family:Bric;font-weight:600;src:url(fonts/bricolage-grotesque-latin-600-normal.woff2)}
+@font-face{font-family:Bric;font-weight:600;src:url(fonts/bricolage-grotesque-latin-ext-600-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF}
+@font-face{font-family:Frau;font-weight:900;src:url(fonts/fraunces-latin-900-normal.woff2)}
+@font-face{font-family:Frau;font-weight:900;src:url(fonts/fraunces-latin-ext-900-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF}
+html,body{margin:0;background:#000;overflow:hidden}
+#w{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Bric,sans-serif}
+#gl,#fade{position:absolute;inset:0;width:1920px;height:1080px}
+#ov,#vin{position:absolute;inset:0;pointer-events:none}
+#ov>.kat{position:absolute;inset:0}
+.kart{position:absolute;background:#FFF7E8;color:#3A2214;border:6px solid #3A2214;border-radius:30px;box-shadow:9px 11px 0 rgba(58,34,20,.85),0 18px 40px rgba(40,14,0,.35);padding:22px 34px;white-space:nowrap;transform-origin:center}
+.etk{font-weight:800;font-size:52px;padding:14px 30px;border-radius:24px}
+.etk.mavi{background:#DDF1FF}.etk.kirmizi{background:#FFE1D6;color:#A3261A;border-color:#A3261A;box-shadow:9px 11px 0 rgba(163,38,26,.8)}
+.say .sb{font-weight:600;font-size:30px;letter-spacing:2px;opacity:.75}.say .sv{font-family:Frau;font-weight:900;font-size:92px;color:#1F7A4C;line-height:1.05}.say .sa{font-weight:600;font-size:24px;opacity:.6}
+.bild{display:flex;gap:24px;align-items:center;border-radius:36px}.bild .bi{width:86px;height:86px;border-radius:24px;background:#2BA36A;color:#fff;font:900 56px Frau;display:flex;align-items:center;justify-content:center;border:5px solid #3A2214}
+.bild .bu{font-weight:600;font-size:28px;opacity:.7}.bild .ba{font-family:Frau;font-weight:900;font-size:64px;color:#1F7A4C;line-height:1.05}.bild .bal{font-weight:600;font-size:22px;opacity:.55}
+.bas{text-align:center;padding:30px 60px;border-radius:40px}.bas .bt{font-family:Frau;font-weight:900;font-size:96px;line-height:1.05}.bas .bta{font-weight:600;font-size:40px;margin-top:10px;opacity:.8}
+.vu{color:#E2582A}.alt .vu{color:#E2582A}
+.soru{position:absolute;font-family:Frau;font-weight:900;font-size:150px;color:#FFD25A;-webkit-text-stroke:7px #3A2214;paint-order:stroke;text-shadow:8px 10px 0 rgba(58,34,20,.8)}
+.hl{position:absolute;overflow:visible}
+.alt{position:absolute;left:50%;bottom:54px;max-width:1500px;text-align:center;background:#FFF7E8;color:#3A2214;border:5px solid #3A2214;border-radius:26px;box-shadow:7px 9px 0 rgba(58,34,20,.8);padding:12px 34px;font-weight:800;font-size:46px;line-height:1.2;transform-origin:center bottom}
+</style></head><body><div id="w"><canvas id="gl" width="1920" height="1080"></canvas><canvas id="fade" width="1920" height="1080" style="display:none"></canvas><div id="vin"></div><div id="ov"></div></div>
+<script type="module">
+await document.fonts.load('800 40px Bric');await document.fonts.load('600 40px Bric');await document.fonts.load('900 40px Frau');await document.fonts.load('800 40px Bric','ğüşİıöç₺');await document.fonts.ready;
+try{await import('./cues.js');await import('./sahne.js')}catch(e){console.error('SAHNE HATASI',e.message,e.stack);document.title='HATA '+e.message}
+</script></body></html>
