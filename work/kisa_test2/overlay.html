@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Inter';font-weight:700;src:url(fonts/Inter-Bold.otf)}
+@font-face{font-family:'Inter';font-weight:800;src:url(fonts/Inter-ExtraBold.otf)}
+@font-face{font-family:'Inter';font-weight:900;src:url(fonts/Inter-Black.otf)}
+@font-face{font-family:'Montserrat';font-weight:100 900;src:url(fonts/Montserrat.ttf)}
+html,body{margin:0;background:transparent}svg{display:block;font-family:'Inter','Segoe UI',sans-serif}</style></head><body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="engine.js"></script><script src="art.js"></script>
+<script>
+const S=document.getElementById('s');
+const cv=document.createElement('canvas').getContext('2d');
+function wrap(t,max,font){cv.font=font;const w=t.split(' ');const L=[];let c='';for(const x of w){const n=c?c+' '+x:x;if(cv.measureText(n).width>max&&c){L.push(c);c=x}else c=n}if(c)L.push(c);return L}
+window.setup=function(hook){
+ const size=76,lh=92,lines=wrap(hook,820,`900 ${size}px Inter`);
+ const th=lines.length*lh+90,ty=290;
+ let h=`<defs><linearGradient id="yl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE45C"/><stop offset="1" stop-color="#FF9F1C"/></linearGradient>
+ <linearGradient id="cta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5C7A"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient><radialGradient id="badge" cx=".4" cy=".3"><stop offset="0" stop-color="#FFFBEA"/><stop offset="1" stop-color="#FFD27A"/></radialGradient><clipPath id="cc"><circle r="92"/></clipPath>
+ <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".5"/></filter></defs>`;
+ if(hook){ h+=`<g filter="url(#sh)"><rect x="60" y="${ty}" width="960" height="${th}" rx="56" fill="#0C1A36" fill-opacity=".72"/><rect x="60" y="${ty}" width="960" height="${th}" rx="56" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>`;
+ lines.forEach((l,i)=>{h+=`<text x="540" y="${ty+45+76+i*lh-8}" text-anchor="middle" font-size="${size}" font-weight="900" fill="${i==lines.length-1?'url(#yl)':'#fff'}" letter-spacing="-1">${l.replace(/&/g,'&amp;')}</text>`});
+ h+=`</g>`;}
+ // UST CTA: videonun tamami icin yonlendirme
+ h+=`<g transform="translate(540 205)" filter="url(#sh)"><rect x="-440" y="-66" width="880" height="132" rx="66" fill="url(#cta)"/><rect x="-440" y="-66" width="880" height="66" rx="66" fill="#fff" fill-opacity=".14"/>
+ <rect x="-440" y="-66" width="880" height="132" rx="66" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>
+ <g transform="translate(-364 0)"><circle r="46" fill="#fff"/><path d="M-12 -20L24 0L-12 20Z" fill="#E5384F"/></g>
+ <text x="0" y="-8" text-anchor="middle" font-family="Montserrat" font-size="28" font-weight="600" fill="#fff" fill-opacity=".92" letter-spacing=".5">Videonun tamamı için</text>
+ <text x="0" y="36" text-anchor="middle" font-family="Montserrat" font-size="42" font-weight="800" fill="#fff" letter-spacing="-.5">YouTube sayfasına geç</text>
+ <g transform="translate(364 0)"><circle r="46" fill="#fff" fill-opacity=".22"/><path d="M-12 -16L12 0L-12 16" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>`;
+ // alt marka rozeti
+ h+=`<g transform="translate(540 1640)" filter="url(#sh)"><rect x="-330" y="-62" width="660" height="124" rx="62" fill="#0C1A36" fill-opacity=".78"/>
+ <g transform="translate(-250 0)"><circle r="100" fill="#fff"/><circle r="92" fill="url(#badge)"/><g clip-path="url(#cc)"><g transform="translate(0 5) scale(.43)">${bullSVG('calm','#FF6B5E')}</g></g></g>
+ <text x="40" y="14" text-anchor="middle" font-size="44" font-weight="800" fill="#fff">Finans Ontolojisi</text></g>`;
+ S.innerHTML=h;window.READY=true;
+}
+</script></body></html>

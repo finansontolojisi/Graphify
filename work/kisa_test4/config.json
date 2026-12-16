@@ -1,0 +1,14 @@
+{
+ "name": "kisa_test4",
+ "src": "../../video1_cikti/video1_sessiz_tam.mp4",
+ "shorts": [
+  {
+   "n": 3,
+   "ss": 37.9,
+   "to": 57.85,
+   "slug": "25-bin-lira",
+   "hook": "İkisinin de elinde 25 bin lira kalıyor. Hikâye burada başlıyor.",
+   "sub": "Bakın şimdi. İkisinin de net maaşı 55 bin TL. Kiraları 25 bin TL, faturayı ise 5 bin TL. Yani ay başında kirayı ve faturayı maaştan çıkardıktan sonra ikisinin de elinde tam 25 bin lira kalıyor. Şimdi bu rakamı aklında tut. Aynı başlangıç. İkisi de 25 bin liradan başlıyor. Bütün hikaye bu 25 bin liranın nereye gittiğinde."
+  }
+ ]
+}

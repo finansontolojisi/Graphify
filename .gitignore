@@ -1,0 +1,8 @@
+node_modules/
+out/
+*.mp4
+*.m4a
+*.png
+*.jpg
+*.zip
+*log.txt

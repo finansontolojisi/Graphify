@@ -1,0 +1,13 @@
+{
+ "name": "kisa_test",
+ "src": "../../video1_cikti/video1_sessiz_tam.mp4",
+ "shorts": [
+  {
+   "n": 3,
+   "ss": 37.9,
+   "to": 57.85,
+   "slug": "25-bin-lira",
+   "hook": "İkisinin de elinde 25 bin lira kalıyor. Hikâye burada başlıyor."
+  }
+ ]
+}

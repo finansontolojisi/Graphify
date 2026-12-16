@@ -1,0 +1,76 @@
+{
+ "name": "kisalar_sesli_video1_v2",
+ "src": "../../video1_cikti/video1_sessiz_tam.mp4",
+ "shorts": [
+  {
+   "n": 1,
+   "ss": 0,
+   "to": 12.55,
+   "slug": "asgari-odeme",
+   "hook": "Aynı maaş. Ay sonunda biri rahat, diğeri asgari ödemede."
+  },
+  {
+   "n": 2,
+   "ss": 17.7,
+   "to": 32.85,
+   "slug": "zengin-olmayacaksin",
+   "hook": "Bu videoda zengin olmanın yolunu anlatmayacağım."
+  },
+  {
+   "n": 3,
+   "ss": 37.9,
+   "to": 57.85,
+   "slug": "25-bin-lira",
+   "hook": "İkisinin de elinde 25 bin lira kalıyor. Hikâye burada başlıyor."
+  },
+  {
+   "n": 4,
+   "ss": 143.8,
+   "to": 160.85,
+   "slug": "taksit",
+   "hook": "Aynı maaşın sessiz farkı: taksit."
+  },
+  {
+   "n": 5,
+   "ss": 179.1,
+   "to": 190.75,
+   "slug": "18-bin-fark",
+   "hook": "Aralarındaki fark: her ay 18 bin TL."
+  },
+  {
+   "n": 6,
+   "ss": 192.5,
+   "to": 215.95,
+   "slug": "halil-kotu-biri-degil",
+   "hook": "Halil kötü biri değil. Küçük kararlar toplanıyor."
+  },
+  {
+   "n": 7,
+   "ss": 536.9,
+   "to": 559.75,
+   "slug": "fark-neredeydi",
+   "hook": "İkisinin de maaşı aynıydı. Fark neredeydi?"
+  },
+  {
+   "n": 8,
+   "ss": 559.4,
+   "to": 574.35,
+   "slug": "yarinki-halil-oder",
+   "hook": "Bugünkü keyfin faturasını yarınki sen ödersin."
+  },
+  {
+   "n": 9,
+   "ss": 604.2,
+   "to": 620.35,
+   "slug": "bir-donem-halildim",
+   "hook": "Bir dönem ben de Halildim."
+  },
+  {
+   "n": 10,
+   "ss": 720.6,
+   "to": 735.15,
+   "slug": "garanti-vermez",
+   "hook": "Murat olmak kazanç garantisi vermez."
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "name": "kisalar_video2_tam",
+ "src": "../../video2_tam_cikti/video2_tam_sessiz_tam.mp4",
+ "shorts": [
+  {
+   "n": 1,
+   "ss": 5.6,
+   "to": 28.15,
+   "slug": "parasi-var-yokluk",
+   "hook": "Parası var ama hesabında duruyor.",
+   "sub": "Parası var ama hesabında duruyor. Arabası yıllardır aynı, telefonu çatlak, tatile gitmeli yıllar olmuş. Hatta kışın faturası az gelsin diye kombiyi bile düşükte kullanan biri. Bakın, parası olduğu halde... Sana sorsam bu insan zengin mi fakir mi? Hesabına bakarsan zengin, hayatına bakarsan durum öyle gözükmüyor. İşte videonun konusu bu. Parası olduğu halde yokluk içindeymiş gibi yaşayan insanlar."
+  },
+  {
+   "n": 2,
+   "ss": 33.0,
+   "to": 55.25,
+   "slug": "cimrilik-degil-korku",
+   "hook": "Bu davranışın arkasında cimrilik değil korku var.",
+   "sub": "Bugün bunu konuşacağız. Baştan söyleyeyim, burada kimseyi yargılamayacağız, çünkü bu davranışın arkasında çoğu zaman cimrilik değil korku var. Bu durum psikolojide gerçekten ilginç bir yere sahip. Çünkü insanın parası olduğu halde kendini fakir gibi yaşatması, yani çoğu zaman paranın miktarından çok parayla kurduğu duygusal bağın sonucu."
+  },
+  {
+   "n": 3,
+   "ss": 74.3,
+   "to": 94.45,
+   "slug": "parasiyla-barisik",
+   "hook": "Para sahibi olmak ile para ile barışık olmak ayrı şeyler.",
+   "sub": "Para sahibi olmak ile para ile barışık olmak ayrı şeyler. Para sahibi insan parasını kaybetmekten korkar arkadaşlar. Para ile barışık insan ise riskleri yönetir ama harcamayı da hayatının bir parçası olarak görür. Yani biri sürekli daha fazla ister, öbürü bir yeterlilik duygusu geliştirebilir. Biri bugününü gelecek için feda eder, öbürü ikisini birlikte yaşamaya çalışır."
+  },
+  {
+   "n": 4,
+   "ss": 117.3,
+   "to": 141.55,
+   "slug": "cocukluk-kitlik",
+   "hook": "İlk neden çoğu zaman çocuklukta başlıyor.",
+   "sub": "İlk neden çoğu zaman çocuklukta başlıyor. Bir örnek düşün. Çocukluğunda yokluk çeken biri. Ay sonu geldiğinde evde defter açılıyor, hesap yapılıyor. Annesi veya babası, bu ay bunu almayalım diyorlar. İşte bir şeylerden kısıyorlar. Yani o çocuk orada şunu öğreniyor: para biterse çok kötü şeyler olur. Büyüyor, iyi kazanmaya başlıyor, hesabı doluyor ama zihninde şu cümleler duruyor: ya bir gün param biterse, ya eski günlerime dönersem?"
+  },
+  {
+   "n": 5,
+   "ss": 152.0,
+   "to": 169.85,
+   "slug": "kitlik-zihniyeti",
+   "hook": "Maddi durumu değişmiş ama güvenlik algısı değişmemiş.",
+   "sub": "Maddi durumu değişmiş ama bilinç altındaki güvenlik algısı değişmemiş. Yani psikolojide buna kıtlık zihniyeti deniyor. Scarcity diye bir kitap var, kıtlık zihniyetini anlatıyor. Kitapta yokluk yaşayan insanın zihni sürekli eksik olana odaklanır. Dikkat dar bir tünele girer. Bugünkü açık büyür, geniş resim ve gelecek arka plana düşer."
+  },
+  {
+   "n": 6,
+   "ss": 368.3,
+   "to": 389.55,
+   "slug": "kontrol-hissi",
+   "hook": "Bir de paranın kontrol hissi var.",
+   "sub": "Bir de paranın kontrol hissi var. Bazı insanlar için parayı harcamak, kontrolü kaybetmek anlamına geliyor. Hesaptaki rakam sabit, tahmin edilebilir, güvenli. Harcama ise belirsizliğe açılan bir kapı. Bu yüzden her sabah hesabına bakıp rahatlayan, harcadığında huzursuz olan birisi, aslında paradan çok kontrolü kaybetme hissinden kaçıyor. Para onun için bir özgürlük aracı değil, bir kontrol aracı."
+  },
+  {
+   "n": 7,
+   "ss": 638.6,
+   "to": 661.15,
+   "slug": "sorun-rakam-degil",
+   "hook": "Sorun rakam değil, güvenlik.",
+   "sub": "Aslında sorun rakam da değil. Güvenlik hissi hesaptaki sayıdan değil, içindeki kaygıdan besleniyor. Yani kaygı büyüdükçe yeterli rakam da büyüyor. Bu yüzden bu insanlar bazen sıradan bir insandan daha az rahat olabiliyor. Maddi açıdan parası olsa bile daha kaygılı olabiliyor. 1 milyonu olan biri bu bana yeter diyor. 8 milyonu olan biri hâlâ yetmez diyor. Zenginlik rakamla değil, o rakama verdiğin anlamla ilgili."
+  },
+  {
+   "n": 8,
+   "ss": 709.5,
+   "to": 725.85,
+   "slug": "beklemek-de-karar",
+   "hook": "Beklemek de bir karar ve bir bedeli var.",
+   "sub": "Param orada duruyor, o yüzden güvendeyim düşüncesi her zaman doğru değil. Beklemek de bir karar ve her kararda olduğu gibi bir maliyeti var, bir bedeli var. Harcamak bir risk gibi görünüyor, bunu biliyoruz. Ama hiç harcamamak ve parayı hiç değerlendirmemek de başka bir risk. Sadece bu risk görünmüyor, sessiz ve yavaş."
+  },
+  {
+   "n": 9,
+   "ss": 726.2,
+   "to": 748.65,
+   "slug": "zaman-bedeli",
+   "hook": "İkinci bedel daha da sessiz: zaman.",
+   "sub": "İkinci bedel daha da sessiz: zaman. Para kaybedilirse yeniden kazanılabilir ama zaman öyle değil. Bunu şöyle düşün: 50 yaşında biri eşiyle, yıllardır emekli olunca geziriz diyor. Çocuk birkaç yıl sonra evden çıkacak ve herkes kendi hayatına bakacak. Sağlık da bir pencere. Bugün rahatça gidebildiğin yerlere 15 yıl sonra aynı rahatlıkta gidemeyebilirsin."
+  },
+  {
+   "n": 10,
+   "ss": 832.8,
+   "to": 852.95,
+   "slug": "gercek-zenginlik",
+   "hook": "Bazı insanlar o kadar fakirdir ki sahip oldukları tek şey paradır.",
+   "sub": "Yani büyük bir tatille başlamak yerine ayın belirli bir gününde belli bir tutarı vicdan azabı olmadan harca. Eski bir eşyayı yenilemek, bir akşam dışarıda yemek. Zihin, harcamanın felaket getirmediğini gördükçe yavaş yavaş alışacak. Bence gerçek maddi zenginlik, bugün o paranın sağladığı imkânlardan huzurla yararlanabilmek. Bazı insanlar o kadar fakirdir ki sahip oldukları tek şey paradır."
+  }
+ ]
+}
