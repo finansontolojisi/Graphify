@@ -53,9 +53,9 @@ svg{display:block}
 <filter id="hacim" x="-8%" y="-8%" width="116%" height="124%">
  <feGaussianBlur in="SourceAlpha" stdDeviation="10" result="b"/>
  <feOffset in="b" dx="12" dy="14" result="o1"/><feComposite in="SourceAlpha" in2="o1" operator="out" result="hl"/>
- <feFlood flood-color="#FFE0A8" flood-opacity=".42"/><feComposite in2="hl" operator="in" result="hlc"/>
+ <feFlood flood-color="#FFE0A8" flood-opacity=".26"/><feComposite in2="hl" operator="in" result="hlc"/>
  <feOffset in="b" dx="-12" dy="-14" result="o2"/><feComposite in="SourceAlpha" in2="o2" operator="out" result="sd"/>
- <feFlood flood-color="#2A0C04" flood-opacity=".5"/><feComposite in2="sd" operator="in" result="sdc"/>
+ <feFlood flood-color="#2A0C04" flood-opacity=".42"/><feComposite in2="sd" operator="in" result="sdc"/>
  <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="b2"/><feOffset in="b2" dx="10" dy="16" result="o3"/>
  <feColorMatrix in="o3" type="matrix" values="0 0 0 0 .12 0 0 0 0 .05 0 0 0 0 .02 0 0 0 .5 0" result="ds"/>
  <feMerge><feMergeNode in="ds"/><feMergeNode in="SourceGraphic"/><feMergeNode in="sdc"/><feMergeNode in="hlc"/></feMerge></filter>

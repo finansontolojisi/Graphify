@@ -42,6 +42,15 @@ const TUR={
   const geo=new THREE.ExtrudeGeometry(sh,{depth:90,bevelEnabled:true,bevelSize:5,bevelThickness:5,bevelSegments:3});geo.translate(0,0,-45);const mt=ALTIN();
   [[-200,0],[0,0],[200,0],[-100,62],[100,62],[0,124]].forEach(([x,y],i)=>{const m=new THREE.Mesh(geo,mt);m.position.set(x,y-50,0);g.add(m)});
   g.rotation.x=.22;return {g,golgeW:620,guncelle(lt){g.rotation.y=.5*Math.sin(lt*.9)}}},
+ kart(o){const g=new THREE.Group();const w=340,h=214,r=22;const sh=new THREE.Shape();sh.moveTo(-w/2+r,-h/2);sh.lineTo(w/2-r,-h/2);sh.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);sh.lineTo(w/2,h/2-r);sh.quadraticCurveTo(w/2,h/2,w/2-r,h/2);sh.lineTo(-w/2+r,h/2);sh.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);sh.lineTo(-w/2,-h/2+r);sh.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);
+  const geo=new THREE.ExtrudeGeometry(sh,{depth:8,bevelEnabled:true,bevelSize:3,bevelThickness:3,bevelSegments:3});geo.translate(0,0,-4);
+  const c=document.createElement('canvas');c.width=1024;c.height=644;const x=c.getContext('2d');const gr=x.createLinearGradient(0,0,1024,644);gr.addColorStop(0,o.renk1||'#7A2A22');gr.addColorStop(1,o.renk2||'#2E1410');x.fillStyle=gr;x.fillRect(0,0,1024,644);
+  x.fillStyle='rgba(255,255,255,.06)';x.beginPath();x.arc(860,80,300,0,7);x.fill();x.fillStyle='#E2B04C';x.fillRect(90,230,150,110);x.strokeStyle='rgba(90,60,10,.6)';x.lineWidth=4;x.strokeRect(110,250,110,70);
+  x.fillStyle='rgba(255,240,220,.9)';x.font='500 64px JetBrains Mono, monospace';x.fillText('••••  ••••  ••••  4821',90,470);x.font='700 46px Space Grotesk, sans-serif';x.fillText(o.yazi||'KREDİ KARTI',90,130);
+  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;const yuz=new THREE.MeshStandardMaterial({map:tx,metalness:.35,roughness:.35});const yan=new THREE.MeshStandardMaterial({color:0x2E1410,metalness:.4,roughness:.4});
+  geo.computeBoundingBox();const uv=geo.attributes.uv;const pos=geo.attributes.position;for(let i=0;i<uv.count;i++){uv.setXY(i,(pos.getX(i)+w/2)/w,(pos.getY(i)+h/2)/h)}
+  const m=new THREE.Mesh(geo,[yuz,yan]);g.add(m);
+  return {g,golgeW:360,guncelle(lt){g.rotation.y=-.5+.35*Math.sin(lt*1.3);g.rotation.x=.18+.06*Math.sin(lt*1.7);g.position.y=8*Math.sin(lt*2)}}},
  kumbara(o){const g=new THREE.Group();const mt=new THREE.MeshStandardMaterial({color:o.renk||0xD9677A,metalness:.05,roughness:.35});
   const b=new THREE.Mesh(new THREE.SphereGeometry(110,48,32),mt);b.scale.set(1.25,1,1);g.add(b);const bur=new THREE.Mesh(new THREE.CylinderGeometry(34,40,40,32),mt);bur.rotation.z=Math.PI/2;bur.position.set(140,0,0);g.add(bur);
   [[-60,-90,40],[60,-90,40],[-60,-90,-40],[60,-90,-40]].forEach(([x,y,z])=>{const a=new THREE.Mesh(new THREE.CylinderGeometry(18,20,50,20),mt);a.position.set(x,y,z);g.add(a)});
