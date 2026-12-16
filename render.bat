@@ -17,6 +17,8 @@ if not exist work mkdir work
 if exist "work\%NAME%" rmdir /s /q "work\%NAME%"
 mkdir "work\%NAME%"
 tar -xf "%Z%" -C "work\%NAME%" >> "%LOG%" 2>&1
+rem Ortak motor: pakette art.js/engine.js yoksa work\_shared icinden al
+for %%f in (art.js engine.js) do if not exist "work\%NAME%\%%f" if exist "work\_shared\%%f" copy /y "work\_shared\%%f" "work\%NAME%\" >nul
 if exist "work\node\node.exe" set "PATH=%~dp0work\node;%PATH%"
 where node >nul 2>&1
 if errorlevel 1 (
