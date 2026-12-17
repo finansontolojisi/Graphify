@@ -1,7 +1,16 @@
 # Betik altyapısı (token tasarrufu, kalite aynı)
 
+## ⭐ EN GÜNCEL: "SİNEMATİK REFERANS" TARZI (kullanıcı onayı 17.12.2026, video1_test30_v5: "güzel olmuş, kullanabiliriz")
+Bu bölüm aşağıdaki renk/altyazı kurallarının önüne geçer. Örnek kod: `work/video1_test30_v5/sahne.js`.
+- **Mekânlar koyu ve sinematik**, tek bir sıcak ışık kaynağıyla: yağmurlu gece durağı (ıslak zemin yansıması, yağmur çizgileri, su halkaları), yeşil banker lambalı çalışma masası, soğuk telefon ışıklı oda, spot ışıklı boş sahne, gün batımında sisli katmanlı tepeler. Karakterler geniş planda, mekân içinde daha küçük. Her videoda mekânlar yine konuya göre yenilenir.
+- **Araya koyu arayüz maketleri** girer (gerçek marka adı yok): telefon bildirimleri, video ayrıntıları ekranı (başlığın üstü çizilir), banka uygulaması kartı. Renkler: arka plan #14181F/#1E242E, yazı krem #F3EBDD, vurgu sarı #F5C542, artı yeşil, eksi mercan.
+- **Numaralı koyu kartlar**: sarı numara, sarı çizgi ikon, krem etiket; üstte ince sarı çizgi; sonra büyüteç + "?" kartı.
+- **El yazısı not** (Caveat, krem, hafif gölge) harf harf yazılır.
+- **Altyazı kutusuz düz beyaz** (Space Grotesk 38, koyu gölge): sahne verisinde `cap` fonksiyonu.
+- Sıcaklık korunur: her koyu sahnede sıcak lamba/gün batımı ışığı; soluk gri sahne yok. Palet yine her videoda farklı (v5'te `safran`). Işık ve 3D kuralları aynen geçerli.
+
 ## ⚠️ GÜNCEL STİL KURALLARI (kullanıcı kararı 16.12.2026 — her yeni videoda uygula, önce bunu oku)
-- **Her yeni video bir öncekinden farklı renk tonu (palet), farklı eşyalar, farklı mekânlar ve farklı karakter tasarımı** kullanır. Kullanılanlar: video2 canlı=kayisi, video2 v4=zeytin, video2 v5=kor, video1 v3=lavanta, video1 v4=kahve, abonelik testi=tarcin. Tekrar etme; yeni palet ekle ya da `PAL.yeni` ile türet.
+- **Her yeni video bir öncekinden farklı renk tonu (palet), farklı eşyalar, farklı mekânlar ve farklı karakter tasarımı** kullanır. Kullanılanlar: video2 canlı=kayisi, video2 v4=zeytin, video2 v5=kor, video1 v3=lavanta, video1 v4=kahve, abonelik testi=tarcin, video1 v5 (sinematik)=safran. Tekrar etme; yeni palet ekle ya da `PAL.yeni` ile türet.
 - Ortam, eşyalar ve videonun genel rengi **sıcak ve renkli** olur, izleyiciye samimi gelir. **Soluk/gri/donuk renk yok.** Sahneler arasında duvar/zemin rengi de çeşitlenir (her şey aynı kahverengiye kaymasın).
 - **Işıklandırma ve gölgelendirme her sahnede**, sadece akşam/gece değil: sabah/gündüz sahnesinde güneş ışığı ve pencere huzmesi; düz bir görüntüde tek bir kutu bile olsa yere yumuşak gölgesi düşer. Kod: `VIDEO({hacim:true})` + sahne başına `isik:{ortam, renk, lambalar:[{x,y,r,renk,guc}], isin:[[x1,y1,x2,y2,w,renk,op]]}`.
 - **Işıklar baskın olmaz:** gece ortam ~0.25–0.42, lamba guc ~0.12–0.26; gündüz ortam ~0.06, güneş guc ~0.2. (video2 v5'teki 0.5–0.6 fazla bulundu.)
