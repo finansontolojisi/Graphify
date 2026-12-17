@@ -18,7 +18,8 @@ function mascot(t,o){const t0=o.t0,t1=o.t1==null?99:o.t1;if(t<t0||t>t1+.6)return
  // pozlar: [[t,'ad'],...] ile poz degisimi (capraz solma)
  const P=o.pozlar||[[t0,pozAdi(o)]];
  const k=geri(lin(t,t0,t0+.6)),out=eio(lin(t,t1,t1+.5));const f=o.from||'b';const d=(1-k)+out;
- const H=390*(o.s||.6);   // 16.12.2026: kullanici istegiyle v6'ya gore %25 kucuk (eski 520)const dx=f=='l'?-H*1.4*d:f=='r'?H*1.4*d:0,dy=f=='b'?H*1.05*d:0;
+ const H=390*(o.s||.6);   // 16.12.2026: kullanici istegiyle v6'ya gore %25 kucuk (eski 520)
+ const dx=f=='l'?-H*1.4*d:f=='r'?H*1.4*d:0,dy=f=='b'?H*1.05*d:0;
  const lt=t-t0;const nef=1+.012*Math.sin(lt*2.6+(o.ph||0)),tilt=(o.tilt||0)+2*Math.sin(lt*1.3+(o.ph||0));
  const sq=1+.05*Math.exp(-6*lt)*Math.sin(lt*22);
  let ai=0;for(let i=0;i<P.length;i++)if(t>=P[i][0])ai=i;const tg=P[ai][0],kk=ai>0?lin(t,tg,tg+.22):1;const zip=ai>0?Math.sin(Math.PI*lin(t,tg,tg+.4))*H*.06:0;
