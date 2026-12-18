@@ -37,6 +37,8 @@ Tekrar eden mekanik işler betiklerde; yaratıcı iş (mekân/karakter tasarım�
 | `render_tam.js` | Paketteki `render.js`: parçalar → sessiz tam → ses → outro (tam videoda) → `<ad>_tam.mp4`, çıktıları `Desktop\cloud\<ad>_cikti\` içine kopyalar. |
 | `shorts_from_config.py` | Transkript + sahneden 10 Shorts adayı → `kisalar_*` config taslağı (`{n,ss,to,slug,hook,sub}`). |
 | `ornekler/` | `video2_canli.js` (Tarz H'nin veriyle yeniden kurulumu, elle yapılanla piksel farkı %1–4), `video1_yeni.js` (aynı parçalarla yeni palet/dizilim), test SRT/TSV ve düzeltme tablosu. |
+| `kullanilanlar.json` + `kullanilanlar.py` | Çeşitlilik kuralı kaydı: hangi videoda hangi palet/karakter/mekan kullanıldı. Yeni video öncesi eski sahne.js dosyalarını taramak yerine `python3 kullanilanlar.py` çalıştır (özet verir); video bitince `--ekle --ad <ad> --palet <palet> --karakter <ad1,ad2> --mekan <m1,m2>` ile kaydet. |
+| `log_ozet.py` | render_log.txt'yi baştan sona okumak yerine yalnız HATA/UYARI/Traceback satırlarını ve son 3 satırı (bitti mi) çıkarır: `python3 log_ozet.py <ad>_cikti/render_<ad>_log.txt`. |
 
 ## Eşyalar (`props.js`) — 81 eşya, 119 biçim
 Görsel katalog: `katalog.html` (build klasöründe açılır, `?p=<palet>` ile palet değişir).

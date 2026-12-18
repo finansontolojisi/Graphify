@@ -1,0 +1,58 @@
+{
+  "_not": "Çeşitlilik kuralı kontrolü için: yeni video öncesi bu dosyayı oku, eski sahne.js dosyalarını taramaya gerek yok. Yeni video bitince buraya bir satır ekle (kullanilanlar.py --ekle).",
+  "videolar": [
+    {
+      "ad": "video2_canli",
+      "palet": "kayisi",
+      "karakter": [
+        "Kemal"
+      ],
+      "mekan": [
+        "sokak",
+        "oturma_odasi"
+      ]
+    },
+    {
+      "ad": "video2_test30_v4",
+      "palet": "zeytin",
+      "karakter": [],
+      "mekan": []
+    },
+    {
+      "ad": "video2_test30_v5",
+      "palet": "kor",
+      "karakter": [],
+      "mekan": []
+    },
+    {
+      "ad": "video1_test30_v3",
+      "palet": "lavanta",
+      "karakter": [],
+      "mekan": []
+    },
+    {
+      "ad": "video1_test30_v4",
+      "palet": "kahve",
+      "karakter": [],
+      "mekan": []
+    },
+    {
+      "ad": "kisa_abonelik",
+      "palet": "tarcin",
+      "karakter": [],
+      "mekan": []
+    },
+    {
+      "ad": "video1_test30_v5",
+      "palet": "safran",
+      "karakter": [],
+      "mekan": [
+        "yagmurlu_gece_duragi",
+        "banker_lambali_masa",
+        "telefon_isikli_oda",
+        "spot_isikli_bos_sahne",
+        "gun_batimi_sisli_tepeler"
+      ]
+    }
+  ]
+}
